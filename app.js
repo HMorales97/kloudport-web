@@ -15,7 +15,7 @@ show();
 
 /* ---------- Ventana "cómo fue hecha" ---------- */
 const dlg = document.getElementById("how");
-document.getElementById("open").addEventListener("click", () => dlg.showModal());
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => dlg.showModal()));
 document.getElementById("close").addEventListener("click", () => dlg.close());
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
@@ -68,7 +68,7 @@ function answer(btn, text) {
   if (!right) btn.classList.add("no");
   box.querySelector(".fb").textContent = right ? "¡Correcto!" : "No es esa. La respuesta correcta está marcada en verde.";
   const next = document.createElement("button");
-  next.type = "button"; next.className = "btn";
+  next.type = "button"; next.className = "btn-dark btn";
   next.textContent = idx + 1 < TOTAL ? "Siguiente pregunta" : "Ver resultado";
   next.addEventListener("click", () => { idx++; idx < TOTAL ? render() : finish(); });
   box.appendChild(next);
@@ -81,7 +81,7 @@ function finish() {
     <div class="quiz-top"><span>Resultado</span></div>
     <p class="score">${score} / ${TOTAL}</p>
     <p>${msg}</p>
-    <button type="button" class="btn" id="again">Intentar con otras 10 preguntas</button>`;
+    <button type="button" class="btn-dark btn" id="again">Intentar con otras 10 preguntas</button>`;
   document.getElementById("again").addEventListener("click", start);
 }
 

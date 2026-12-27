@@ -7,95 +7,89 @@
 <meta name="description" content="Sitio estático alojado en Amazon S3, con certificado HTTPS vía CloudFront y desplegado con CI/CD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <div class="scene">
 
-  <svg class="rocks" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g class="float"><polygon points="1010,70 1120,60 1190,130 1160,220 1050,250 980,170" fill="#2a0f4d"/><polygon points="1010,70 1120,60 1100,150 980,170" fill="#38146a"/></g>
-    <g class="float b"><polygon points="1330,300 1420,270 1480,330 1440,400 1350,390" fill="#3a1670"/><polygon points="1330,300 1420,270 1400,340" fill="#4a2088"/></g>
-    <g class="float c"><polygon points="500,760 600,720 690,770 680,860 560,890 490,830" fill="#2a0f4d"/><polygon points="600,720 690,770 640,800 560,780" fill="#38146a"/></g>
-    <g class="float b"><polygon points="1100,640 1190,610 1250,680 1210,740 1120,730" fill="#3a1670"/></g>
-    <g class="float c"><polygon points="90,300 180,250 250,310 230,420 130,440 80,380" fill="#9552e0"/><polygon points="180,250 250,310 190,340 120,310" fill="#b27cf0"/></g>
-    <g class="float"><polygon points="0,640 160,600 330,620 420,700 380,760 160,780 0,800" fill="#8a3fd6"/><polygon points="0,640 160,600 330,620 160,680" fill="#b27cf0"/></g>
-    <g class="float b"><polygon points="1380,780 1500,740 1600,760 1600,900 1420,900" fill="#8a3fd6"/><polygon points="1500,740 1600,760 1560,810 1470,790" fill="#b27cf0"/></g>
-    <g class="float"><polygon points="640,230 690,215 715,250 690,285 650,275" fill="#b27cf0"/></g>
-    <g class="float c"><polygon points="1000,720 1050,700 1085,730 1060,770 1015,765" fill="#a766ea"/></g>
-    <g class="float b"><polygon points="1115,260 1160,235 1175,262 1135,290" fill="#c6f68d" transform="translate(100 -10) rotate(12 1150 260)"/></g>
-    <g class="float"><polygon points="520,330 535,330 540,400 525,402" fill="#e58bff"/></g>
-    <g class="float c"><polygon points="395,205 410,198 418,222 402,232" fill="#e58bff"/></g>
-    <g class="float b"><polygon points="1440,520 1458,512 1466,548 1448,558" fill="#f0d3ff"/></g>
-    <g class="float c">
-      <polygon points="150,740 205,710 260,730 275,790 235,840 175,835 140,795" fill="#c6f68d"/>
-      <polygon points="205,710 260,730 235,770 190,765" fill="#dcfaae"/>
-      <polygon points="190,765 235,770 235,840 175,835" fill="#a7e86a"/>
-      <g stroke="#7fb94a" stroke-width="2" fill="none"><polyline points="190,765 140,795"/><polyline points="235,770 275,790"/><polyline points="205,710 190,765"/></g>
-    </g>
-    <g class="float b">
-      <circle cx="830" cy="300" r="150" fill="#e4cbff"/>
-      <path d="M700 330 A150 150 0 0 0 960 400 A175 175 0 0 1 700 330Z" fill="#c59dfa"/>
-      <rect x="745" y="215" width="170" height="130" rx="58" fill="#3a0f78"/>
-      <path d="M780 222 L855 222 L790 335 L752 335Z" fill="#8a3fd6" opacity=".75"/>
-      <ellipse cx="830" cy="455" rx="62" ry="10" fill="#7b35c9"/>
-      <circle cx="715" cy="250" r="22" fill="#fff" opacity=".35"/>
-    </g>
-  </svg>
-
   <header>
-    <a class="brand" href="#inicio">Misión Nube<small>en AWS</small></a>
+    <a class="brand" href="#inicio" aria-label="Misión Nube, inicio">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 28C2 18 6 6 10 6s4 14 0 22"/><path d="M14 28C10 18 14 6 18 6s4 14 0 22"/><path d="M22 28c-4-10 0-22 4-22s4 14 0 22"/>
+      </svg>
+      Misión Nube<small>en AWS</small>
+    </a>
     <nav aria-label="Principal">
       <a href="#inicio" data-view="inicio">Inicio</a>
       <a href="#acerca" data-view="acerca">Acerca de mí</a>
       <a href="#preguntas" data-view="preguntas">Preguntas</a>
     </nav>
+    <div class="head-end">
+      <button class="btn-dark" type="button" data-open>
+        Cómo fue hecha
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </button>
+    </div>
   </header>
 
   <!-- INICIO -->
-  <main class="view hero" id="inicio">
-    <h1>Construida en la nube. Servida al mundo.</h1>
-    <p class="lead">
-      Esta página está <strong>alojada en Amazon S3</strong>, protegida con un <strong>certificado HTTPS a través de CloudFront</strong>
-      y <strong>optimizada con CI/CD</strong>: cada cambio en el código se publica solo.
-    </p>
-    <ul class="stack">
-      <li><b>Amazon S3</b><span>Almacena los archivos del sitio</span></li>
-      <li><b>CloudFront + certificado SSL</b><span>Entrega rápida y segura en todo el mundo</span></li>
-      <li><b>CI/CD</b><span>Despliegue automático en cada push</span></li>
-    </ul>
-    <button class="cta" id="open" type="button">
-      Ver cómo fue hecha
-      <span class="arrow" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </span>
-    </button>
+  <main class="view" id="inicio">
+    <div class="hero-top">
+      <span class="eyebrow">Misión Nube · En línea con HTTPS</span>
+      <h1>Construida en la nube.<span>Servida al mundo.</span></h1>
+      <p class="lead">
+        Esta página está <strong>alojada en Amazon S3</strong>, protegida con un <strong>certificado HTTPS a través de CloudFront</strong>
+        y <strong>optimizada con CI/CD</strong>: cada cambio en el código se publica solo.
+      </p>
+      <div class="actions">
+        <button class="btn-dark" type="button" data-open>
+          Ver cómo fue hecha
+          <span class="sep" aria-hidden="true"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </button>
+        <a class="link-down" href="#acerca">
+          Conoce al autor
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="tile"><small>Almacenamiento</small><b>Amazon S3</b><span>Almacena los archivos del sitio</span></div>
+      <div class="tile"><small>Entrega y seguridad</small><b>CloudFront + certificado SSL</b><span>Entrega rápida y segura en todo el mundo</span></div>
+      <div class="tile"><small>Automatización</small><b>CI/CD</b><span>Despliegue automático en cada push</span></div>
+    </div>
   </main>
 
   <!-- ACERCA DE MÍ -->
   <main class="view" id="acerca" hidden>
-    <article class="card">
-      <h2>Henry Morales</h2>
-      <p class="role">Estudiante de Ingeniería de Sistemas</p>
-      <p>Apasionado por la arquitectura cloud, la automatización y la infraestructura como código. Enfocado de forma intensiva en el ecosistema de Google Cloud Platform (GCP), desarrollando laboratorios prácticos de redes VPC, almacenamiento de objetos y pipelines de CI/CD para resolver problemas reales de soporte y escalabilidad.</p>
+    <div class="page">
+      <article class="card">
+        <h2>Henry Morales</h2>
+        <p class="role">Estudiante de Ingeniería de Sistemas</p>
+        <p>Apasionado por la arquitectura cloud, la automatización y la infraestructura como código. Enfocado de forma intensiva en el ecosistema de Google Cloud Platform (GCP), desarrollando laboratorios prácticos de redes VPC, almacenamiento de objetos y pipelines de CI/CD para resolver problemas reales de soporte y escalabilidad.</p>
 
-      <h3>Certificación en proceso</h3>
-      <div class="badge"><i></i><div>Google Cloud Digital Leader<small>Preparando el examen</small></div></div>
+        <h3>Certificación en proceso</h3>
+        <div class="badge"><i></i><div><b>Google Cloud Digital Leader</b><small>Preparando el examen</small></div></div>
 
-      <h3>Logros en Platzi</h3>
-      <ul class="courses">
-        <li>Curso Práctico de AWS Cloud <span>Completado</span></li>
-        <li>Curso Profesional de DevOps <span>Completado</span></li>
-        <li>Curso de Redes Informáticas de Internet <span>Completado</span></li>
-      </ul>
-    </article>
+        <h3>Logros en Platzi</h3>
+        <ul class="courses">
+          <li>Curso Práctico de AWS Cloud <span>Completado</span></li>
+          <li>Curso Profesional de DevOps <span>Completado</span></li>
+          <li>Curso de Redes Informáticas de Internet <span>Completado</span></li>
+        </ul>
+      </article>
+    </div>
   </main>
 
   <!-- PREGUNTAS -->
   <main class="view" id="preguntas" hidden>
-    <section class="card" aria-live="polite">
-      <div id="quiz"></div>
-    </section>
+    <div class="page">
+      <section class="card" aria-live="polite">
+        <div id="quiz"></div>
+      </section>
+    </div>
   </main>
 
   <footer>HTML, CSS y JavaScript puros · sin servidores que mantener</footer>
@@ -109,11 +103,10 @@
       <li><div><b>Amazon S3 guarda los archivos</b><span>El bucket es privado y solo CloudFront puede leerlo.</span></div></li>
       <li><div><b>CloudFront lo entrega con HTTPS</b><span>Un certificado de AWS Certificate Manager protege tu dominio y la red global acerca el sitio a cada visitante.</span></div></li>
     </ol>
-    <button class="btn" id="close" type="button">Cerrar</button>
+    <button class="btn-light btn" id="close" type="button">Cerrar</button>
   </dialog>
 </div>
 
 <script src="questions.js"></script>
 <script src="app.js"></script>
 </body>
-</html>
